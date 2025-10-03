@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ListSyncPro — AI Reels & Social Growth for Real Estate</title>
+  <meta name="description" content="ListSyncPro helps real estate agents create AI reels, schedule content, and track performance across Instagram, Facebook, and TikTok." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0B0E12;
+      --panel:#F1F5F9;
+      --heading:#0F172A;
+      --body:#475569;
+      --blue-gradient-start:#2563EB;
+      --blue-gradient-end:#3B82F6;
+      --green:#10B981;
+      --orange:#F59E0B;
+      --accent:#111827;
+      --white:#ffffff;
+      --brand:#111827;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:var(--bg);color:#0f172a;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+    a{color:#111827;text-decoration:none}
+    .container{max-width:1100px;margin:0 auto;padding:0 20px}
+    header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,0.75);backdrop-filter:saturate(180%) blur(10px);border-bottom:1px solid rgba(15,23,42,0.08)}
+    .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+    .brand{display:flex;align-items:center;gap:.6rem;font-weight:800;color:#111827}
+    .brand-logo{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#111827 0%,#3B82F6 100%);display:grid;place-items:center;color:#fff;font-size:.9rem}
+    .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.75rem 1rem;border-radius:10px;font-weight:600;border:1px solid rgba(0,0,0,0.1);background:#fff;transition:transform .06s ease, box-shadow .2s ease}
+    .btn:hover{transform:translateY(-1px);box-shadow:0 8px 28px rgba(2,6,23,0.12)}
+    .btn-primary{background:linear-gradient(135deg,var(--blue-gradient-start),var(--blue-gradient-end));color:#fff;border:none}
+    .btn-secondary{background:#111827;color:#fff;border:none}
+    .hero{background:#fff;padding:72px 0}
+    .hero h1{font-size:42px;line-height:1.1;margin:0 0 10px 0;color:#111827}
+    .hero p{color:var(--body);font-size:18px;margin:0 0 24px 0}
+    .section-header{text-align:center;margin-bottom:2rem}
+    .section-header h2{color:#fff;margin:0 0 .5rem 0}
+    .section-header p{color:#cbd5e1;margin:0}
+    .features{background:linear-gradient(180deg,#fff 0%, #f8fafc 100%);padding:72px 0}
+    .feature-section{display:grid;grid-template-columns:1.1fr 1fr;gap:2rem;align-items:center;margin-bottom:56px}
+    .feature-visual{background:#fff;border-radius:16px;padding:1rem;box-shadow:0 12px 36px rgba(2,6,23,0.08)}
+    .feature-content h3{margin:0 0 .5rem 0;color:var(--heading)}
+    .feature-content p{color:var(--body)}
+    .feature-list{margin:1rem 0 0 0;padding-left:1rem;color:var(--heading)}
+    .platform-card{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:1rem;margin-bottom:1rem;box-shadow:0 8px 20px rgba(2,6,23,0.06)}
+    .platform-info{display:flex;gap:.75rem;align-items:center}
+    .platform-icon{width:36px;height:36px;border-radius:10px;background:#EEF2FF;display:grid;place-items:center}
+    .platform-value{font-weight:800;color:#111827}
+    .platform-change{font-weight:700}
+    .testimonials{background:#0b1220;padding:72px 0}
+    .testimonials .section-header h2{color:#fff}
+    .testimonials .section-header p{color:#cbd5e1}
+    .testimonial-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+    .testimonial{background:linear-gradient(180deg,#0f172a 0%,#111827 100%);border:1px solid rgba(148,163,184,0.2);border-radius:14px;padding:1.25rem;color:#e2e8f0}
+    .testimonial-header{display:flex;gap:.9rem;align-items:center;margin-bottom:.5rem}
+    .testimonial-avatar{width:40px;height:40px;border-radius:10px;background:#111827;display:grid;place-items:center;font-weight:700;border:1px solid rgba(148,163,184,0.35)}
+    .testimonial-author h4{margin:0;color:#fff}
+    .testimonial-author p{margin:0;color:#94a3b8;font-size:.9rem}
+    .testimonial-text{color:#cbd5e1}
+    .testimonial-result{display:inline-block;margin-top:.75rem;background:#111827;border:1px solid rgba(148,163,184,0.3);border-radius:999px;padding:.4rem .75rem;font-weight:700;color:#fff;font-size:.8rem}
+    .pricing{background:#fff;padding:72px 0}
+    .billing-toggle{display:flex;justify-content:center;margin-bottom:1.25rem}
+    .toggle-switch{display:inline-flex;background:#1118270d;border:1px solid #cbd5e1;border-radius:10px;overflow:hidden}
+    .toggle-option{padding:.5rem .9rem;color:#334155;font-weight:600}
+    .toggle-option.active{background:#fff}
+    .pricing-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+    .pricing-card{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:1.25rem;box-shadow:0 10px 24px rgba(2,6,23,0.06)}
+    .pricing-card .price{font-size:34px;font-weight:800;margin:10px 0;color:#111827}
+    .pricing-card .price span{font-size:14px;font-weight:600;color:#64748b}
+    .pricing-card .pricing-features{margin:1rem 0 0 0;padding-left:1rem;color:#0f172a}
+    .pricing-card.featured{border:2px solid #3B82F6;position:relative}
+    .badge{position:absolute;top:-12px;right:14px;background:linear-gradient(135deg,#2563EB,#3B82F6);color:#fff;padding:.25rem .5rem;border-radius:7px;font-size:.75rem;font-weight:700}
+    #teams{background:linear-gradient(180deg,#f8fafc 0%,#fff 100%);padding:72px 0}
+    .cta-band{background:linear-gradient(135deg,#111827 0%,#0b1220 100%);border:1px solid rgba(148,163,184,0.25);border-radius:14px;padding:32px;text-align:center;color:#fff;margin:56px 0;box-shadow:0 14px 40px rgba(2,6,23,0.28)}
+    footer{background:#0B0E12;color:#cbd5e1;padding:56px 0}
+    .footer-content{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+    .footer-col h4{margin:0 0 .75rem 0;color:#fff}
+    .footer-col ul{list-style:none;margin:0;padding:0}
+    .footer-col li{margin:.5rem 0}
+    .footer-col a{color:#cbd5e1}
+    .footer-bottom{margin-top:1rem;display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(148,163,184,0.2);padding-top:1rem}
+    /* Utilities */
+    .section{padding:72px 0}
+    h2{font-size:32px;margin:0 0 .5rem 0}
+    /* Responsive */
+    @media (max-width: 960px){
+      .feature-section{grid-template-columns:1fr}
+      .pricing-grid{grid-template-columns:1fr 1fr}
+      .testimonial-grid{grid-template-columns:1fr}
+      .footer-content{grid-template-columns:1fr 1fr}
+    }
+    @media (max-width: 640px){
+      .pricing-grid{grid-template-columns:1fr}
+      .footer-content{grid-template-columns:1fr}
+      .hero h1{font-size:32px}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand"><div class="brand-logo">LS</div> ListSyncPro</div>
+      <nav>
+        <a class="btn" href="#features">Features</a>
+        <a class="btn" href="#pricing">Pricing</a>
+        <a class="btn btn-primary" href="#cta">Try Free</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <h1>AI Reels & Social Growth for Real Estate</h1>
+      <p>Create studio‑quality property reels, schedule across platforms, and see what actually converts — all in one place.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <a href="#pricing" class="btn btn-primary">Get Started</a>
+        <a href="#features" class="btn">See Features</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- === USER CONTENT START === -->
+  <section class="features" id="features">
+    <div class="container">
+      <div class="section-header">
+        <h2>Everything You Need To Win Listings</h2>
+        <p>From AI video to analytics and scheduling — built for agents</p>
+      </div>
+
+      <div class="feature-section">
+        <div class="feature-visual">
+          <div style="margin:0; font-size: 0.85rem; color: var(--body);">Active • 3 days ago</div>
+          <div class="platform-card">
+            <div class="platform-info">
+              <div class="platform-icon">🏠</div>
+              <div>
+                <h4>Luxury Listing</h4>
+                <p style="margin:0; font-size: 0.85rem; color: var(--body);">Active • 3 days ago</p>
+              </div>
+            </div>
+            <div class="platform-stats">
+              <div class="platform-value">$2.4M</div>
+            </div>
+          </div>
+          <div class="platform-card">
+            <div class="platform-info">
+              <div class="platform-icon">📍</div>
+              <div>
+                <h4>Downtown Condo</h4>
+                <p style="margin:0; font-size: 0.85rem; color: var(--body);">Pending • 1 week ago</p>
+              </div>
+            </div>
+            <div class="platform-stats">
+              <div class="platform-value">$485K</div>
+            </div>
+          </div>
+        </div>
+        <div class="feature-content">
+          <h3>AI-Generated Reels</h3>
+          <p>From photos to polished video with captions, voiceover, and your brand—automatically.</p>
+          <ul class="feature-list">
+            <li>Style presets: Luxury, Starter Home, Investment Property</li>
+            <li>Professional AI voiceover in multiple tones</li>
+            <li>Auto-generated captions and subtitles</li>
+            <li>Custom brand logo end-slate</li>
+            <li>Optimized hashtag and caption suggestions</li>
+            <li>Real-time render status tracking</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Feature 2: AI Reels -->
+      <div class="feature-section">
+        <div class="feature-visual">
+          <div style="background: linear-gradient(135deg, var(--blue-gradient-start) 0%, var(--blue-gradient-end) 100%); padding: 3rem; border-radius: 16px; text-align: center; color: white;">
+            <div style="font-size: 4rem; margin-bottom: 1rem;">🎥</div>
+            <h4 style="color: white; margin-bottom: 1rem;">AI Video Generation</h4>
+            <p style="opacity: 0.9; margin-bottom: 2rem;">Transform photos into studio-quality reels</p>
+            <div style="background: rgba(255,255,255,0.2); padding: 1rem; border-radius: 12px; backdrop-filter: blur(10px);">
+              <div style="text-align: left; font-size: 0.9rem;">
+                <div style="margin-bottom: 0.5rem;">✓ Luxury style preset applied</div>
+                <div style="margin-bottom: 0.5rem;">✓ Professional voiceover added</div>
+                <div style="margin-bottom: 0.5rem;">✓ Auto-captions generated</div>
+                <div>✓ Brand logo end-slate ready</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="feature-content">
+          <h3>AI-Generated Reels</h3>
+          <p>From photos to polished video with captions, voiceover, and your brand—automatically.</p>
+          <ul class="feature-list">
+            <li>Style presets: Luxury, Starter Home, Investment Property</li>
+            <li>Professional AI voiceover in multiple tones</li>
+            <li>Auto-generated captions and subtitles</li>
+            <li>Custom brand logo end-slate</li>
+            <li>Optimized hashtag and caption suggestions</li>
+            <li>Real-time render status tracking</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Feature 3: Social Analytics -->
+      <div class="feature-section">
+        <div class="feature-content">
+          <h3>Social Media Analytics</h3>
+          <p>Stop guessing. See what's working on every platform.</p>
+          <ul class="feature-list">
+            <li>Unified dashboard across Instagram, Facebook, and TikTok</li>
+            <li>Track total plays, leads captured, and conversions</li>
+            <li>Platform-specific performance metrics</li>
+            <li>Growth tracking with percentage deltas</li>
+            <li>Engagement rate and audience insights</li>
+          </ul>
+        </div>
+        <div class="feature-visual">
+          <h4 style="margin-bottom: 1.5rem; color: var(--heading);">Social Performance</h4>
+          <div class="platform-card">
+            <div class="platform-info">
+              <div class="platform-icon">📷</div>
+              <div>
+                <h4>Instagram</h4>
+                <p style="margin:0; font-size: 0.85rem; color: var(--body);">8.2K Impressions</p>
+              </div>
+            </div>
+            <div class="platform-stats">
+              <span class="platform-change">+15%</span>
+            </div>
+          </div>
+          <div class="platform-card">
+            <div class="platform-info">
+              <div class="platform-icon">📘</div>
+              <div>
+                <h4>Facebook</h4>
+                <p style="margin:0; font-size: 0.85rem; color: var(--body);">3.1K Video Views</p>
+              </div>
+            </div>
+            <div class="platform-stats">
+              <span class="platform-change">+7%</span>
+            </div>
+          </div>
+          <div class="platform-card">
+            <div class="platform-info">
+              <div class="platform-icon">🎵</div>
+              <div>
+                <h4>TikTok</h4>
+                <p style="margin:0; font-size: 0.85rem; color: var(--body);">892K Views</p>
+              </div>
+            </div>
+            <div class="platform-stats">
+              <span class="platform-change">+23%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Feature 4: Content Insights -->
+      <div class="feature-section">
+        <div class="feature-visual">
+          <h4 style="margin-bottom: 1.5rem; color: var(--heading);">Content Insights</h4>
+          <div style="background: var(--panel); padding: 1.5rem; border-radius: 12px; margin-bottom: 1rem;">
+            <h5 style="font-size: 0.9rem; color: var(--body); margin-bottom: 1rem;">Conversion Funnel</h5>
+            <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+              <div style="flex: 1; background: var(--blue-gradient-start); height: 40px; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: white; font-weight: 600;">12.4K Views</div>
+              <span>→</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+              <div style="flex: 0.6; background: var(--blue-gradient-end); height: 40px; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: white; font-weight: 600;">892 Clicks</div>
+              <span>→</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+              <div style="flex: 0.3; background: var(--green); height: 40px; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: white; font-weight: 600;">47 Leads</div>
+              <span>→</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 0.5rem;">
+              <div style="flex: 0.15; background: var(--orange); height: 40px; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: white; font-weight: 600;">12 Tours</div>
+            </div>
+          </div>
+        </div>
+        <div class="feature-content">
+          <h3>Content Insights</h3>
+          <p>From views to booked tours—track the entire journey.</p>
+          <ul class="feature-list">
+            <li>Deep metrics: Plays, Reach, Impressions, Engagement Rate</li>
+            <li>Conversion funnel tracking from views to scheduled tours</li>
+            <li>Audience insights: Demographics, locations, peak times</li>
+            <li>Export reports as PDF or CSV</li>
+            <li>Duplicate high-performing content</li>
+            <li>Boost suggestions for underperforming posts</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Feature 5: Scheduling -->
+      <div class="feature-section">
+        <div class="feature-content">
+          <h3>Scheduling & Publishing</h3>
+          <p>Fill your calendar in minutes and stay consistent across all platforms.</p>
+          <ul class="feature-list">
+            <li>Visual calendar view for content planning</li>
+            <li>Schedule posts across Instagram, Facebook, and TikTok</li>
+            <li>Optimal posting time recommendations</li>
+            <li>Bulk scheduling for multiple properties</li>
+            <li>App Clip testing links for preview before publishing</li>
+          </ul>
+        </div>
+        <div class="feature-visual">
+          <div style="background: var(--panel); padding: 1.5rem; border-radius: 12px;">
+            <h4 style="margin-bottom: 1rem; color: var(--heading);">November 2024</h4>
+            <div style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.5rem; text-align: center;">
+              <div style="font-size: 0.75rem; font-weight: 600; color: var(--body);">Sun</div>
+              <div style="font-size: 0.75rem; font-weight: 600; color: var(--body);">Mon</div>
+              <div style="font-size: 0.75rem; font-weight: 600; color: var(--body);">Tue</div>
+              <div style="font-size: 0.75rem; font-weight: 600; color: var(--body);">Wed</div>
+              <div style="font-size: 0.75rem; font-weight: 600; color: var(--body);">Thu</div>
+              <div style="font-size: 0.75rem; font-weight: 600; color: var(--body);">Fri</div>
+              <div style="font-size: 0.75rem; font-weight: 600; color: var(--body);">Sat</div>
+              <div style="padding: 0.5rem; background: white; border-radius: 6px;">1</div>
+              <div style="padding: 0.5rem; background: white; border-radius: 6px;">2</div>
+              <div style="padding: 0.5rem; background: var(--blue-gradient-start); color: white; border-radius: 6px; font-weight: 600;">3</div>
+              <div style="padding: 0.5rem; background: white; border-radius: 6px;">4</div>
+              <div style="padding: 0.5rem; background: white; border-radius: 6px;">5</div>
+              <div style="padding: 0.5rem; background: var(--green); color: white; border-radius: 6px; font-weight: 600;">6</div>
+              <div style="padding: 0.5rem; background: white; border-radius: 6px;">7</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="testimonials">
+    <div class="container">
+      <div class="section-header">
+        <h2>Trusted by Top Agents</h2>
+        <p>See what real estate professionals are saying about ListSyncPro</p>
+      </div>
+      <div class="testimonial-grid">
+        <div class="testimonial">
+          <div class="testimonial-header">
+            <div class="testimonial-avatar">SM</div>
+            <div class="testimonial-author">
+              <h4>Sarah Martinez</h4>
+              <p>Luxury Agent, Miami</p>
+            </div>
+          </div>
+          <p class="testimonial-text">"ListSyncPro transformed my social strategy. The AI reels look professionally produced, and I finally understand which content actually drives leads."</p>
+          <span class="testimonial-result">47 leads in 30 days</span>
+        </div>
+        <div class="testimonial">
+          <div class="testimonial-header">
+            <div class="testimonial-avatar">JC</div>
+            <div class="testimonial-author">
+              <h4>James Chen</h4>
+              <p>Broker, San Francisco</p>
+            </div>
+          </div>
+          <p class="testimonial-text">"The scheduling feature alone saves me 10 hours per week. Now my entire team stays consistent with our posting, and our engagement has tripled."</p>
+          <span class="testimonial-result">3x engagement increase</span>
+        </div>
+        <div class="testimonial">
+          <div class="testimonial-header">
+            <div class="testimonial-avatar">AR</div>
+            <div class="testimonial-author">
+              <h4>Amanda Rodriguez</h4>
+              <p>Agent, Austin</p>
+            </div>
+          </div>
+          <p class="testimonial-text">"I was skeptical about AI-generated content, but these reels perform better than anything I've created manually. The analytics show me exactly what works."</p>
+          <span class="testimonial-result">$2.1M in closed deals</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section class="pricing" id="pricing">
+    <div class="container">
+      <div class="section-header">
+        <h2>Simple, Transparent Pricing</h2>
+        <p>Choose the plan that fits your business. Upgrade or downgrade anytime.</p>
+      </div>
+      <div class="billing-toggle">
+        <div class="toggle-switch">
+          <div class="toggle-option active">Monthly</div>
+          <div class="toggle-option">Annual <span style="color: var(--green); font-size: 0.85rem; margin-left: 0.5rem;">(Save 2 months)</span></div>
+        </div>
+      </div>
+      <div class="pricing-grid">
+        <div class="pricing-card">
+          <h3>Starter</h3>
+          <p style="color: var(--body); font-size: 0.95rem;">Perfect for testing the waters</p>
+          <div class="price">$0<span>/month</span></div>
+          <a href="#" class="btn btn-secondary" style="width: 100%; text-align: center;">Start Free</a>
+          <ul class="pricing-features">
+            <li>3 AI reels per month</li>
+            <li>Basic analytics</li>
+            <li>1 social account</li>
+            <li>ListSyncPro watermark</li>
+            <li>Email support</li>
+          </ul>
+        </div>
+        <div class="pricing-card">
+          <h3>Pro Agent</h3>
+          <p style="color: var(--body); font-size: 0.95rem;">For serious agents</p>
+          <div class="price">$99<span>/month</span></div>
+          <a href="#" class="btn btn-primary" style="width: 100%; text-align: center;">Upgrade</a>
+          <ul class="pricing-features">
+            <li>15 AI reels per month</li>
+            <li>Advanced analytics</li>
+            <li>Connect IG + FB + TikTok</li>
+            <li>Brand templates</li>
+            <li>Caption & hashtag AI</li>
+            <li>Priority email support</li>
+          </ul>
+        </div>
+        <div class="pricing-card featured">
+          <span class="badge">Best Value</span>
+          <h3>Agency</h3>
+          <p style="color: var(--body); font-size: 0.95rem;">For teams and brokerages</p>
+          <div class="price">$299<span>/month</span></div>
+          <a href="#" class="btn btn-primary" style="width: 100%; text-align: center;">Upgrade</a>
+          <ul class="pricing-features">
+            <li>5 user seats included</li>
+            <li>60 reels/month pooled</li>
+            <li>Team workspace</li>
+            <li>Approval workflows</li>
+            <li>Shared asset library</li>
+            <li>White-label reports</li>
+            <li>Priority chat support</li>
+          </ul>
+        </div>
+        <div class="pricing-card">
+          <h3>Enterprise</h3>
+          <p style="color: var(--body); font-size: 0.95rem;">Custom for MLS & large teams</p>
+          <div class="price">Custom</div>
+          <a href="#" class="btn btn-secondary" style="width: 100%; text-align: center;">Contact Sales</a>
+          <ul class="pricing-features">
+            <li>SSO & custom seats</li>
+            <li>Service level agreement</li>
+            <li>API access</li>
+            <li>MLS partnership</li>
+            <li>Compliance review</li>
+            <li>Dedicated success manager</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- For Teams -->
+  <section id="teams">
+    <div class="container">
+      <div class="section-header">
+        <h2>Built for Brokerages & Teams</h2>
+        <p>Empower your entire team with centralized content, brand consistency, and powerful collaboration tools</p>
+      </div>
+      <div class="feature-section">
+        <div class="feature-content">
+          <h3>One Workspace for Every Agent</h3>
+          <p>Consistent branding, shared media, and white-label reports for your entire brokerage.</p>
+          <ul class="feature-list">
+            <li>Seat management and role-based permissions</li>
+            <li>Shared brand templates and asset library</li>
+            <li>Approval workflows for quality control</li>
+            <li>Bulk export and white-label reports</li>
+            <li>Lead routing and CRM webhook integration</li>
+            <li>Team training resources and onboarding</li>
+          </ul>
+          <a href="#" class="btn btn-primary">Talk to Sales</a>
+        </div>
+        <div class="feature-visual">
+          <div style="background: linear-gradient(135deg, var(--panel) 0%, white 100%); padding: 2rem; border-radius: 12px;">
+            <h4 style="margin-bottom: 1.5rem;">Team Performance</h4>
+            <div style="margin-bottom: 1rem; padding: 1rem; background: white; border-radius: 8px; display: flex; justify-content: space-between; align-items: center;">
+              <div>
+                <div style="font-weight: 600; color: var(--heading);">Sarah Martinez</div>
+                <div style="font-size: 0.85rem; color: var(--body);">12 reels • 847 leads</div>
+              </div>
+              <span style="background: #D1FAE5; color: var(--green); padding: 0.5rem 1rem; border-radius: 6px; font-weight: 600; font-size: 0.85rem;">Top Performer</span>
+            </div>
+            <div style="margin-bottom: 1rem; padding: 1rem; background: white; border-radius: 8px; display: flex; justify-content:space-between; align-items: center;">
+              <div>
+                <div style="font-weight: 600; color: var(--heading);">James Chen</div>
+                <div style="font-size: 0.85rem; color: var(--body);">8 reels • 432 leads</div>
+              </div>
+              <span style="color: var(--green); font-weight: 600;">+18%</span>
+            </div>
+            <div style="padding: 1rem; background: white; border-radius: 8px; display: flex; justify-content:space-between; align-items: center;">
+              <div>
+                <div style="font-weight: 600; color: var(--heading);">Amanda Rodriguez</div>
+                <div style="font-size: 0.85rem; color: var(--body);">15 reels • 623 leads</div>
+              </div>
+              <span style="color: var(--green); font-weight: 600;">+25%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Band -->
+  <div class="container" id="cta">
+    <div class="cta-band">
+      <h2>Create Your First AI Reel in Minutes</h2>
+      <p>Join 5,000+ agents who are winning with ListSyncPro</p>
+      <div style="display: flex; gap: 1rem; justify-content: center;">
+        <a href="#" class="btn btn-primary">Try Free</a>
+        <a href="#" class="btn btn-secondary">Book Demo</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer id="support">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-col">
+          <h4>Product</h4>
+          <ul>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#teams">For Teams</a></li>
+            <li><a href="#">Integrations</a></li>
+            <li><a href="#">What's New</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Press</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Resources</h4>
+          <ul>
+            <li><a href="#">Help Center</a></li>
+            <li><a href="#">Guides</a></li>
+            <li><a href="#">Case Studies</a></li>
+            <li><a href="#">Templates</a></li>
+            <li><a href="#">Status</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+            <li><a href="#">Data Processing</a></li>
+            <li><a href="#">Acceptable Use</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2024 ListSyncPro. All rights reserved.</div>
+        <div class="footer-badges">
+          <span>Trusted by 5,000+ agents</span>
+          <span>★★★★★ 4.9/5</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
